@@ -81,8 +81,8 @@ async function loadProfiles() {
             <td>${p.user_id}</td>
             <td>${p.student_code}</td>
             <td>${p.full_name}</td>
-            <td>${p.major || '-'}</td>
-            <td>${p.previous_cgpa || '-'}</td>
+            <td>${p.current_semester || '-'}</td>
+            <td>${p.birth_place || '-'}</td>
             <td><a href="/admin/profiles/${p.profile_id}/edit" class="btn btn-sm btn-primary">${isPending ? 'Setup' : 'Edit'}</a></td>
         `;
         tbody.appendChild(tr);
@@ -123,8 +123,33 @@ function initEditProfile() {
             if (profile) {
                 document.getElementById('studentCode').value = profile.student_code === 'PENDING' ? '' : profile.student_code;
                 document.getElementById('fullName').value = profile.full_name === 'Not Set' ? '' : profile.full_name;
+                document.getElementById('sex').value = String(profile.sex ?? 0);
+                document.getElementById('birthPlace').value = profile.birth_place || '';
+                document.getElementById('academicYears').value = profile.academic_years || 4;
+                document.getElementById('currentSemester').value = profile.current_semester || 4;
             }
         }
+    });
+
+    Promise.all([api.adminListCourses(), api.adminGetTranscript(profileId)]).then(([coursesRes, transcriptRes]) => {
+        if (!coursesRes.success) return;
+        const transcript = transcriptRes.success ? transcriptRes.data.transcript : {};
+        const grid = document.getElementById('transcriptGrid');
+        coursesRes.data.courses.forEach(course => {
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.min = '0';
+            input.max = '4';
+            input.step = '0.01';
+            input.dataset.courseCode = course.course_code;
+            input.value = transcript[course.course_code] ?? '';
+            input.placeholder = 'blank';
+            const label = document.createElement('label');
+            label.style.display = 'block';
+            label.textContent = `HK${course.semester} ${course.course_code} `;
+            label.appendChild(input);
+            grid.appendChild(label);
+        });
     });
 
     form.addEventListener('submit', async (e) => {
@@ -135,18 +160,24 @@ function initEditProfile() {
         const data = {
             student_code: document.getElementById('studentCode').value.trim(),
             full_name: document.getElementById('fullName').value.trim(),
-            gender: document.getElementById('gender').value,
-            age: parseInt(document.getElementById('age').value),
-            major: document.getElementById('major').value.trim(),
-            attendance_percentage: parseFloat(document.getElementById('attendance').value),
-            study_hours_per_day: parseFloat(document.getElementById('studyHours').value),
-            sleep_hours_per_day: parseFloat(document.getElementById('sleepHours').value),
-            social_hours_per_week: parseFloat(document.getElementById('socialHours').value),
-            previous_cgpa: parseFloat(document.getElementById('previousCgpa').value),
+            sex: parseInt(document.getElementById('sex').value),
+            birth_place: document.getElementById('birthPlace').value.trim(),
+            academic_years: parseInt(document.getElementById('academicYears').value),
+            current_semester: parseInt(document.getElementById('currentSemester').value),
         };
 
         const res = await api.adminUpdateProfile(profileId, data);
         if (res.success) {
+            const grades = {};
+            document.querySelectorAll('#transcriptGrid input[data-course-code]').forEach(input => {
+                grades[input.dataset.courseCode] = input.value === '' ? null : parseFloat(input.value);
+            });
+            const transcriptRes = await api.adminUpdateTranscript(profileId, grades);
+            if (!transcriptRes.success) {
+                errorDiv.textContent = transcriptRes.message || 'Transcript update failed';
+                errorDiv.style.display = 'block';
+                return;
+            }
             window.location.href = '/admin/profiles';
         } else {
             errorDiv.textContent = res.message || res.detail?.message || 'Failed to update profile';

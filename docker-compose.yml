@@ -9,5 +9,6 @@ services:
       - ./data:/app/data
     environment:
       - DATA_DIR=data
-      - DATASET_PATH=/app/TrainingData/Student_data.csv
+      - DATASET_PATH=/app/TrainingData/Dataset on determinants of cumulative academic per/repository/data/02_processed_dataset_harmonized_coded.xlsx
+    command: ["sh", "-c", "if [ ! -f /app/data/model_artifacts.pkl ]; then python train_model.py; fi; exec uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
     restart: unless-stopped

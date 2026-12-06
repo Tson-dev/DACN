@@ -13,6 +13,13 @@ class PredictionData(BaseModel):
     target_gpa: float
     success_probability: float
     similar_student_count: int
+    semesters_completed: Optional[int] = None
+    missing_semesters: Optional[int] = None
+    confidence: Optional[float] = None
+    adjusted_probability: Optional[float] = None
+    model_id: Optional[str] = None
+    model_version: Optional[str] = None
+    warning: Optional[str] = None
 
 
 class PredictionHistoryData(PredictionData):

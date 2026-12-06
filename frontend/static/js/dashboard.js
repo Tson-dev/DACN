@@ -12,20 +12,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const p = profileRes.data;
-    const isPending = p.student_code === 'PENDING' || (p.previous_cgpa || 0) === 0;
+    const isPending = p.student_code === 'PENDING';
 
     profileDiv.innerHTML = `
         <div class="profile-grid">
             <div class="profile-item"><div class="label">Student Code</div><div class="value">${p.student_code}</div></div>
             <div class="profile-item"><div class="label">Full Name</div><div class="value">${p.full_name}</div></div>
-            <div class="profile-item"><div class="label">Gender</div><div class="value">${p.gender || '-'}</div></div>
-            <div class="profile-item"><div class="label">Age</div><div class="value">${p.age || '-'}</div></div>
-            <div class="profile-item"><div class="label">Major</div><div class="value">${p.major || '-'}</div></div>
-            <div class="profile-item"><div class="label">Attendance %</div><div class="value">${p.attendance_percentage || '-'}</div></div>
-            <div class="profile-item"><div class="label">Study Hours/Day</div><div class="value">${p.study_hours_per_day || '-'}</div></div>
-            <div class="profile-item"><div class="label">Sleep Hours/Day</div><div class="value">${p.sleep_hours_per_day || '-'}</div></div>
-            <div class="profile-item"><div class="label">Social Hours/Week</div><div class="value">${p.social_hours_per_week || '-'}</div></div>
-            <div class="profile-item"><div class="label">Previous CGPA</div><div class="value">${p.previous_cgpa || '-'}</div></div>
+            <div class="profile-item"><div class="label">Sex</div><div class="value">${p.sex ?? '-'}</div></div>
+            <div class="profile-item"><div class="label">Birth place</div><div class="value">${p.birth_place || '-'}</div></div>
+            <div class="profile-item"><div class="label">Academic years</div><div class="value">${p.academic_years || '-'}</div></div>
+            <div class="profile-item"><div class="label">Current semester / cutoff</div><div class="value">${p.current_semester || '-'}</div></div>
+            <div class="profile-item"><div class="label">GPA to date</div><div class="value">${p.gpa_to_date ?? '-'}</div></div>
+            <div class="profile-item"><div class="label">Transcript completeness</div><div class="value">${p.transcript_completeness ?? 0}%</div></div>
         </div>
     `;
 
@@ -46,6 +44,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="label">Predicted GPA</div>
                 <div class="probability ${probClass}">${d.success_probability.toFixed(1)}% chance to reach ${d.target_gpa.toFixed(2)}</div>
                 <div class="label">Based on ${d.similar_student_count} similar students</div>
+                <div class="label">i=${d.semesters_completed ?? '-'}, m=${d.missing_semesters ?? '-'}, confidence=${d.confidence?.toFixed(1) ?? '-'}%</div>
+                <div class="label">Adjusted probability: ${d.adjusted_probability?.toFixed(1) ?? d.success_probability.toFixed(1)}%</div>
+                <div class="label">Model: ${d.model_id || '-'} ${d.model_version || ''}</div>
+                <div class="label">i=${d.semesters_completed ?? '-'}, m=${d.missing_semesters ?? '-'}, confidence=${d.confidence?.toFixed(1) ?? '-'}%</div>
+                <div class="label">Adjusted probability: ${d.adjusted_probability?.toFixed(1) ?? d.success_probability.toFixed(1)}%</div>
+                <div class="label">Model: ${d.model_id || '-'} ${d.model_version || ''}</div>
                 <div class="label" style="margin-top:.5rem">Prediction made on ${d.prediction_date}</div>
             </div>
         `;

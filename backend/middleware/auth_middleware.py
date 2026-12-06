@@ -1,5 +1,6 @@
 from fastapi import Request, HTTPException
 from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from backend.services.auth_service import get_session
@@ -22,11 +23,11 @@ class AuthMiddleware(BaseHTTPMiddleware):
         request.state.session = session
 
         is_api = path.startswith("/api/")
-        is_admin = path.startswith("/admin") or path.startswith("/api/admin")
+        is_admin = path.startswith("/admin") or path.startswith("/api/admin") or path.startswith("/dev") or path.startswith("/api/dev")
 
         if not session:
             if is_api:
-                raise HTTPException(status_code=401, detail={"success": False, "message": "Not authenticated"})
+                return JSONResponse(status_code=401, content={"success": False, "message": "Not authenticated"})
             return RedirectResponse(url="/login", status_code=302)
 
         if session["status"] == "LOCKED":

@@ -9,7 +9,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from backend.database import init_db, SessionLocal
 from backend.seed import seed_data
 from backend.middleware.auth_middleware import AuthMiddleware
-from backend.routers import auth, profile, prediction, admin
+from backend.routers import auth, profile, prediction, admin, model_lab
 from backend.config import settings
 from backend.ml.ml_service import ml_service
 
@@ -28,6 +28,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(prediction.router)
 app.include_router(admin.router)
+app.include_router(model_lab.router)
 
 app.mount("/static", StaticFiles(directory=str(settings.BASE_DIR / "frontend" / "static")), name="static")
 templates = Jinja2Templates(directory=str(settings.BASE_DIR / "frontend" / "templates"))
@@ -108,3 +109,16 @@ def admin_profiles_page(request: Request):
 @app.get("/admin/profiles/{profile_id}/edit")
 def admin_edit_profile_page(profile_id: int, request: Request):
     return templates.TemplateResponse(request, "admin/edit_profile.html", {"profile_id": profile_id})
+
+
+@app.get("/dev/model-lab")
+def model_lab_page(request: Request):
+    if not settings.ENABLE_MODEL_LAB:
+        return RedirectResponse(url="/admin", status_code=302)
+    session = request.state.session
+    if not session or session["role"] != "ADMIN":
+        if request.headers.get("accept", "").startswith("application/json"):
+            from fastapi.responses import JSONResponse
+            return JSONResponse(status_code=403, content={"success": False, "message": "Forbidden"})
+        return RedirectResponse(url="/dashboard", status_code=302)
+    return templates.TemplateResponse(request, "dev/model_lab.html", {})

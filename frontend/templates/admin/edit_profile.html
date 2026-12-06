@@ -25,40 +25,23 @@
                 <input type="text" id="fullName" required>
             </div>
             <div class="form-group">
-                <label for="gender">Gender</label>
-                <select id="gender" required>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                </select>
+                <label for="sex">Sex (0/1)</label>
+                <select id="sex" required><option value="0">0</option><option value="1">1</option></select>
             </div>
             <div class="form-group">
-                <label for="age">Age</label>
-                <input type="number" id="age" required min="1">
+                <label for="birthPlace">Birth place</label>
+                <input type="text" id="birthPlace" required maxlength="100">
             </div>
             <div class="form-group">
-                <label for="major">Major</label>
-                <input type="text" id="major" required>
+                <label for="academicYears">Academic years</label>
+                <input type="number" id="academicYears" required min="1" value="4">
             </div>
             <div class="form-group">
-                <label for="attendance">Attendance %</label>
-                <input type="number" id="attendance" required min="0" max="100" step="0.1">
+                <label for="currentSemester">Current semester / cutoff i</label>
+                <input type="number" id="currentSemester" required min="1" max="7" value="4">
             </div>
-            <div class="form-group">
-                <label for="studyHours">Study Hours/Day</label>
-                <input type="number" id="studyHours" required min="0" step="0.1">
-            </div>
-            <div class="form-group">
-                <label for="sleepHours">Sleep Hours/Day</label>
-                <input type="number" id="sleepHours" required min="0" step="0.1">
-            </div>
-            <div class="form-group">
-                <label for="socialHours">Social Hours/Week</label>
-                <input type="number" id="socialHours" required min="0" step="0.1">
-            </div>
-            <div class="form-group">
-                <label for="previousCgpa">Previous CGPA</label>
-                <input type="number" id="previousCgpa" required min="0" max="4" step="0.01">
-            </div>
+            <h3>Transcript (0–4 or blank)</h3>
+            <div id="transcriptGrid"></div>
             <div class="btn-group">
                 <button type="submit" class="btn btn-primary">Save</button>
                 <a href="/admin/profiles" class="btn btn-outline">Cancel</a>

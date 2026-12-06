@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
 from backend.models.student_profile import StudentProfile
+from backend.config import settings
 
 
 def get_profile_by_user_id(db: Session, user_id: int) -> StudentProfile | None:
@@ -20,14 +21,10 @@ def create_student_profile(db: Session, user_id: int) -> StudentProfile:
         user_id=user_id,
         student_code="PENDING",
         full_name="Not Set",
-        gender=None,
-        age=0,
-        major=None,
-        attendance_percentage=0.0,
-        study_hours_per_day=0.0,
-        sleep_hours_per_day=0.0,
-        social_hours_per_week=0.0,
-        previous_cgpa=0.0,
+        sex=None,
+        birth_place=None,
+        academic_years=4,
+        current_semester=settings.DEFAULT_CUTOFF,
     )
     db.add(profile)
     db.commit()

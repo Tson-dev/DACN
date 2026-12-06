@@ -32,4 +32,7 @@ const api = {
     adminUnlockUser: (id) => apiRequest('PUT', `/admin/users/${id}/unlock`),
     adminListProfiles: () => apiRequest('GET', '/admin/profiles'),
     adminUpdateProfile: (id, data) => apiRequest('PUT', `/admin/profiles/${id}`, data),
+    adminListCourses: () => apiRequest('GET', '/admin/courses'),
+    adminGetTranscript: (id) => apiRequest('GET', `/admin/profiles/${id}/transcript`),
+    adminUpdateTranscript: (id, grades) => apiRequest('PUT', `/admin/profiles/${id}/transcript`, { grades }),
 };

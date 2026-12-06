@@ -15,6 +15,9 @@ data/app.db-shm
 data/app.db-wal
 data/model_artifacts.pkl
 *.pkl
+data/backups/
+data/test-cookies.txt
+.pytest_cache/
 .idea/
 .vscode/
 *.swp

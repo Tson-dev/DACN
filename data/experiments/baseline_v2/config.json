@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "split": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "cutoffs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "canonical_dataset": "02_processed_dataset_harmonized_coded.xlsx",
+  "candidate": "lgbm_knn_v2"
+}

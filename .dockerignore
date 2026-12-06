@@ -1,0 +1,14 @@
+.git
+.pytest_cache
+__pycache__
+*.py[cod]
+.env
+.venv
+venv
+data/app.db
+data/app.db-shm
+data/app.db-wal
+data/backups
+data/*.pkl
+data/server.log
+data/server_err.log

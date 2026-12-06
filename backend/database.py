@@ -34,6 +34,6 @@ def get_db():
 
 
 def init_db():
-    from backend.models import role, user, student_profile, prediction_history  # noqa: F401
+    from backend.models import role, user, student_profile, prediction_history, course_catalog, course_result  # noqa: F401
 
     Base.metadata.create_all(bind=engine)

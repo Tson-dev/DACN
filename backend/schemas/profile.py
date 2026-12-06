@@ -6,14 +6,12 @@ class ProfileResponse(BaseModel):
     profile_id: int
     student_code: str
     full_name: str
-    gender: Optional[str] = None
-    age: Optional[int] = None
-    major: Optional[str] = None
-    attendance_percentage: Optional[float] = None
-    study_hours_per_day: Optional[float] = None
-    sleep_hours_per_day: Optional[float] = None
-    social_hours_per_week: Optional[float] = None
-    previous_cgpa: Optional[float] = None
+    sex: Optional[int] = None
+    birth_place: Optional[str] = None
+    academic_years: Optional[int] = None
+    current_semester: Optional[int] = None
+    gpa_to_date: Optional[float] = None
+    transcript_completeness: Optional[float] = None
 
     class Config:
         from_attributes = True
@@ -24,8 +22,10 @@ class AdminProfileResponse(BaseModel):
     user_id: int
     student_code: str
     full_name: str
-    major: Optional[str] = None
-    previous_cgpa: Optional[float] = None
+    sex: Optional[int] = None
+    birth_place: Optional[str] = None
+    academic_years: Optional[int] = None
+    current_semester: Optional[int] = None
 
     class Config:
         from_attributes = True
@@ -34,11 +34,7 @@ class AdminProfileResponse(BaseModel):
 class ProfileUpdate(BaseModel):
     student_code: str = Field(min_length=1)
     full_name: str = Field(min_length=1)
-    gender: str = Field(pattern=r"^(Male|Female)$")
-    age: int = Field(gt=0)
-    major: str = Field(min_length=1)
-    attendance_percentage: float = Field(ge=0, le=100)
-    study_hours_per_day: float = Field(ge=0)
-    sleep_hours_per_day: float = Field(ge=0)
-    social_hours_per_week: float = Field(ge=0)
-    previous_cgpa: float = Field(ge=0, le=4.0)
+    sex: int = Field(ge=0, le=1)
+    birth_place: str = Field(min_length=1, max_length=100)
+    academic_years: int = Field(gt=0)
+    current_semester: int = Field(ge=1, le=7)
