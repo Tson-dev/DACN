@@ -1,0 +1,5 @@
+{
+  "confidence_mae_correlation": -0.9483167157232011,
+  "confidence_is_non_decreasing_after_monotonic_enforcement": true,
+  "note": "Correlation compares monotonic per-fold H1 validation confidence with outer-fold H1 MAE; interpret cautiously with a small dataset."
+}

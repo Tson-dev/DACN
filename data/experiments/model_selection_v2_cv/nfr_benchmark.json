@@ -1,0 +1,276 @@
+{
+  "protocol": {
+    "cutoff": 4,
+    "warmup_requests": 50,
+    "sequential_requests": 1000,
+    "cold_start_process_runs": 3,
+    "concurrency_workers": 20,
+    "requests_per_worker": 50,
+    "timeout_seconds_per_worker_process": 240,
+    "model_fit_data": "Canonical dataset was used only to construct candidate bundles for resource measurement; these fits are excluded from predictive metrics.",
+    "artifact_scope": "One representative cutoff-4 candidate bundle per model; total deployed size across cutoffs 1-7 will be larger.",
+    "limitations": "In-process estimator throughput, not HTTP/API server throughput. Thread concurrency is measured on this host only."
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpu_count": 12,
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "system_memory_mb": 32469.328125
+  },
+  "models": {
+    "H1": {
+      "model_id": "H1",
+      "rss_after_import_mb": 151.72265625,
+      "rss_after_load_mb": 171.64453125,
+      "rss_after_1000_requests_mb": 156.64453125,
+      "sequential_latency_ms": {
+        "p50": 9.216699998432887,
+        "p95": 12.897584999336686,
+        "p99": 16.364760999349528
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 8.704932600001484,
+        "throughput_requests_per_second": 114.87739721268255,
+        "latency_p95_ms": 229.62746999946827,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3599.575600001117,
+        "min": 3296.300500001962,
+        "max": 3691.311999999016
+      },
+      "artifact_size_mb": 1.0929689407348633,
+      "artifact_sha256": "f1905422c861f62ad0e3657625ae8ec2a2ad4883623afecd3fef670e32130a29",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "S1": {
+      "model_id": "S1",
+      "rss_after_import_mb": 151.9453125,
+      "rss_after_load_mb": 155.22265625,
+      "rss_after_1000_requests_mb": 154.828125,
+      "sequential_latency_ms": {
+        "p50": 0.9115499997278675,
+        "p95": 1.9900749992302733,
+        "p99": 2.643142000561056
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 1.0807734000009077,
+        "throughput_requests_per_second": 925.2633345705585,
+        "latency_p95_ms": 42.87542999973083,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3376.2105999994674,
+        "min": 3263.496799998393,
+        "max": 3681.0021000019333
+      },
+      "artifact_size_mb": 0.346099853515625,
+      "artifact_sha256": "0ff16248c4a070b92f450cb8cc2ea30cd6aae97120e81b206d3a70b5f8e11b05",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "S2": {
+      "model_id": "S2",
+      "rss_after_import_mb": 152.30078125,
+      "rss_after_load_mb": 250.46875,
+      "rss_after_1000_requests_mb": 248.9140625,
+      "sequential_latency_ms": {
+        "p50": 48.41440000018338,
+        "p95": 58.982719999403336,
+        "p99": 73.34238499835917
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 59.70145590000175,
+        "throughput_requests_per_second": 16.750010279062067,
+        "latency_p95_ms": 1545.7016700025633,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3767.4195999970834,
+        "min": 3733.027400001447,
+        "max": 4127.956500000437
+      },
+      "artifact_size_mb": 21.107824325561523,
+      "artifact_sha256": "2930c43d90829aaa9d561552e11abb6dbb2c94de305622e15d23ac83206eea15",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "S3": {
+      "model_id": "S3",
+      "rss_after_import_mb": 152.38671875,
+      "rss_after_load_mb": 171.22265625,
+      "rss_after_1000_requests_mb": 156.375,
+      "sequential_latency_ms": {
+        "p50": 15.16875000015716,
+        "p95": 19.987244998083042,
+        "p99": 26.7790089978007
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 16.48195190000115,
+        "throughput_requests_per_second": 60.67242557599808,
+        "latency_p95_ms": 409.87348000035126,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3358.2626999996137,
+        "min": 3299.83859999993,
+        "max": 3359.0370999991137
+      },
+      "artifact_size_mb": 1.4808664321899414,
+      "artifact_sha256": "ead17cace08291fecbc7d6ad58faae7df826e4f95efb4ba970362ed3f3317d00",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "S4": {
+      "model_id": "S4",
+      "rss_after_import_mb": 152.453125,
+      "rss_after_load_mb": 166.5546875,
+      "rss_after_1000_requests_mb": 154.3984375,
+      "sequential_latency_ms": {
+        "p50": 8.21679999717162,
+        "p95": 11.029555000095568,
+        "p99": 12.60002799819631
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 6.835816700000578,
+        "throughput_requests_per_second": 146.2882993922168,
+        "latency_p95_ms": 158.726349999597,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3576.9828999982565,
+        "min": 3453.6828999989666,
+        "max": 3578.433499998937
+      },
+      "artifact_size_mb": 0.6836671829223633,
+      "artifact_sha256": "cddba089ff9cd584411cea34d09c85c1e9f02ab72d2d6e0b7f66dc7083c23d51",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "H2": {
+      "model_id": "H2",
+      "rss_after_import_mb": 152.40625,
+      "rss_after_load_mb": 169.296875,
+      "rss_after_1000_requests_mb": 157.9609375,
+      "sequential_latency_ms": {
+        "p50": 16.56400000138092,
+        "p95": 21.66449000251305,
+        "p99": 24.969389000616495
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 17.405659399999422,
+        "throughput_requests_per_second": 57.45257775181061,
+        "latency_p95_ms": 441.8989700006932,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3461.150999999518,
+        "min": 3418.058600000222,
+        "max": 3506.7550000021583
+      },
+      "artifact_size_mb": 1.825510025024414,
+      "artifact_sha256": "aa2149e410981a47c110d71b2327eebc1e8705f087fa31731bcad6fad97bed64",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    },
+    "H3": {
+      "model_id": "H3",
+      "rss_after_import_mb": 151.94921875,
+      "rss_after_load_mb": 251.54296875,
+      "rss_after_1000_requests_mb": 250.2421875,
+      "sequential_latency_ms": {
+        "p50": 50.999399998545414,
+        "p95": 65.69522000263531,
+        "p99": 74.6176860009291
+      },
+      "sequential_request_count": 1000,
+      "concurrency": {
+        "workers": 20,
+        "requests_per_worker": 50,
+        "request_count": 1000,
+        "elapsed_seconds": 60.712455600001704,
+        "throughput_requests_per_second": 16.471084724169383,
+        "latency_p95_ms": 1907.088180001119,
+        "errors": 0
+      },
+      "cold_start_ms": {
+        "runs": 3,
+        "median": 3877.387500000623,
+        "min": 3766.6895000002114,
+        "max": 3905.7355000004463
+      },
+      "artifact_size_mb": 21.452427864074707,
+      "artifact_sha256": "7d0cfd04dfc7f02b8d46510b7837e2fef13a2fb3be9063530a0a1ccdbf1ec370",
+      "artifact_file_count": 1,
+      "hard_gates": {
+        "sequential_p95_under_100_ms": true,
+        "rss_under_500_mb": true,
+        "concurrency_has_no_errors": true,
+        "candidate_bundle_loads": true
+      }
+    }
+  }
+}

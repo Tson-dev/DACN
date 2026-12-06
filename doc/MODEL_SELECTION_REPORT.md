@@ -1,74 +1,108 @@
-# Model Selection Report — V2
+# Model Selection Report — Repeated CV (Plan A)
 
-Ngày chạy: 2026-12-06
+Generated from the canonical coded dataset. Results are evidence for a course project, not production certification.
 
-## Dataset và protocol
+## Protocol and reproducibility
 
-- Canonical: `02_processed_dataset_harmonized_coded.xlsx`, 1.656 rows × 57 columns; một dòng trùng được loại, train/eval N=1.655.
-- SHA-256: `0b494d43d1a1b001b92a05bd7bef2772c6858e6039fef4c08f34173d0f097ad2`.
-- Seed 42; cùng split 70% train / 15% validation / 15% test cho tất cả candidate và cutoff.
-- Cutoff i=1..7; chỉ dùng course được đánh dấu prediction feature với semester ≤ i; imputer/scaler/KNN chỉ fit trên train.
-- Target grid: 2.0–3.4, bước 0.2. Classification metrics được tính trên test labels `GPA >= target`.
-- Đây là một holdout split, không phải 5-fold CV hoặc multi-seed study.
+- Repeated stratified 5-fold CV with seeds `42, 123, 2026`; 15 outer folds per cutoff (105 cutoff-fold evaluations total).
+- GPA stratification uses ten rank-based quantile bins. All estimators share each fold's indices.
+- Reserve 20% of each outer training fold as a stratified calibration holdout. Isotonic calibrators, residual scales, and penalties use only that calibration partition; estimators, imputers, and scalers fit only on the remaining training rows. The outer test fold is never used for fitting.
+- Since each outer training fold contains 80% of the dataset, estimators use approximately 64% of rows; the held-out calibration partition is intentionally not refit into the estimator.
+- Bootstrap: 1000 percentile 95% intervals, resampling source student rows and preserving repeated-seed predictions as paired observations.
+- Reported metric means and bootstrap intervals use the pooled held-out predictions; `std` is the sample standard deviation across outer-fold metrics.
+- Canonical dataset SHA-256: `0b494d43d1a1b001b92a05bd7bef2772c6858e6039fef4c08f34173d0f097ad2`; Python 3.13.7, scikit-learn 1.9.0, LightGBM 4.7.0.
+- `PYTHONHASHSEED`: `unset`. The recorded rerun matched byte-for-byte; if unset, that is empirical reproducibility on this host, not a cross-environment guarantee.
+- Reproducibility check: **passed**. Details and output hashes are in `data/experiments/model_selection_v2_cv/reproducibility.json`.
 
-## Candidate và probability estimator
+## Selected scorecard result (research ranking)
 
-| ID | GPA estimator | Probability estimator |
-|---|---|---|
-| H1 | LightGBM | KNN empirical |
-| S1 | LightGBM | Normal distribution theo residual validation |
-| S2 | Random Forest | Empirical distribution trong leaf của từng cây |
-| S3 | KNN regression | KNN empirical |
-| S4 | HistGradientBoosting | Normal distribution theo residual validation |
-| H2 | 75% LightGBM + 25% KNN GPA | KNN empirical |
-| H3 | 50% LightGBM + 50% Random Forest | Random Forest leaf distribution |
+Highest weighted score: **S1 / isotonic** (4.223/5). This is a relative score among tested candidates, not a statistically significant winner or production selection. Current application registry remains on provisional `lgbm_knn_v2`.
 
-`metrics.json` và sample-level `predictions.csv` nằm trong `data/experiments/model_selection_v2/`. Probability layer của S1/S4 là residual-normal variant; đây chưa phải phép so sánh đầy đủ mọi phương án leaf/calibration được đề xuất trong kế hoạch.
+Weights total 100%: stability 25%, GPA 20%, calibration 20%, confidence/penalty 10%, NFR 10%, reproducibility/deployability 5%, throughput 5%, simplicity 5%. Criteria are min-max normalized to 1–5 within the tested set (equal values receive 3). The simplicity score is a coarse component-count rubric, not an independently measured quality. Non-H1 candidates are not currently registered for application inference; their confidence/penalty score is neutral rather than measured.
 
-## GPA holdout MAE theo cutoff
+| Candidate | Probability | Score / 5 | MAE | Brier | ECE | Pareto |
+|---|---|---:|---:|---:|---:|:---:|
+| S1 | isotonic | 4.223 | 0.1390 | 0.0510 | 0.0110 | yes |
+| S1 | native | 4.114 | 0.1390 | 0.0527 | 0.0321 | no |
+| H1 | isotonic | 4.025 | 0.1390 | 0.0559 | 0.0101 | yes |
+| S4 | isotonic | 3.848 | 0.1453 | 0.0530 | 0.0104 | yes |
+| H2 | isotonic | 3.827 | 0.1403 | 0.0559 | 0.0101 | yes |
+| S2 | native | 3.807 | 0.1471 | 0.0495 | 0.0086 | yes |
+| H1 | native | 3.787 | 0.1390 | 0.0662 | 0.0287 | yes |
+| H3 | native | 3.743 | 0.1388 | 0.0495 | 0.0086 | yes |
+| S4 | native | 3.700 | 0.1453 | 0.0554 | 0.0302 | no |
+| H2 | native | 3.565 | 0.1403 | 0.0662 | 0.0287 | yes |
+| S2 | isotonic | 3.492 | 0.1471 | 0.0511 | 0.0102 | no |
+| H3 | isotonic | 3.452 | 0.1388 | 0.0511 | 0.0102 | no |
+| S3 | isotonic | 2.329 | 0.2022 | 0.0559 | 0.0101 | no |
+| S3 | native | 2.092 | 0.2022 | 0.0662 | 0.0287 | no |
 
-| i | H1 | S1 | S2 | S3 | S4 | H2 | H3 |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.2495 | 0.2495 | 0.2646 | 0.2704 | 0.2631 | **0.2456** | 0.2528 |
-| 2 | 0.1718 | 0.1718 | 0.1853 | 0.2195 | 0.1829 | **0.1672** | 0.1760 |
-| 3 | 0.1417 | 0.1417 | 0.1432 | 0.2199 | 0.1422 | 0.1415 | **0.1385** |
-| 4 | 0.1056 | 0.1056 | 0.1171 | 0.1720 | 0.1101 | 0.1067 | **0.1060** |
-| 5 | 0.0936 | 0.0936 | 0.1160 | 0.1561 | **0.0887** | 0.0982 | 0.1000 |
-| 6 | **0.0793** | **0.0793** | 0.1011 | 0.1541 | 0.0842 | 0.0854 | 0.0847 |
-| 7 | **0.0769** | **0.0769** | 0.0976 | 0.1528 | 0.0780 | 0.0843 | 0.0835 |
+### Scorecard-leading candidate per-cutoff uncertainty
 
-## Probability holdout Brier theo cutoff
+| Cutoff | Metric | Mean | Fold std | Bootstrap CI low | Bootstrap CI high |
+|---:|---|---:|---:|---:|---:|
+| 1 | mae | 0.2708 | 0.0086 | 0.2575 | 0.2849 |
+| 1 | brier | 0.0963 | 0.0039 | 0.0926 | 0.1002 |
+| 1 | ece | 0.0124 | 0.0062 | 0.0099 | 0.0182 |
+| 2 | mae | 0.1705 | 0.0054 | 0.1612 | 0.1808 |
+| 2 | brier | 0.0637 | 0.0038 | 0.0610 | 0.0669 |
+| 2 | ece | 0.0134 | 0.0058 | 0.0107 | 0.0176 |
+| 3 | mae | 0.1472 | 0.0058 | 0.1395 | 0.1565 |
+| 3 | brier | 0.0554 | 0.0016 | 0.0526 | 0.0585 |
+| 3 | ece | 0.0128 | 0.0043 | 0.0106 | 0.0171 |
+| 4 | mae | 0.1175 | 0.0065 | 0.1109 | 0.1253 |
+| 4 | brier | 0.0439 | 0.0032 | 0.0416 | 0.0462 |
+| 4 | ece | 0.0117 | 0.0044 | 0.0097 | 0.0153 |
+| 5 | mae | 0.1001 | 0.0042 | 0.0938 | 0.1069 |
+| 5 | brier | 0.0370 | 0.0021 | 0.0348 | 0.0393 |
+| 5 | ece | 0.0096 | 0.0035 | 0.0080 | 0.0131 |
+| 6 | mae | 0.0864 | 0.0062 | 0.0812 | 0.0924 |
+| 6 | brier | 0.0314 | 0.0024 | 0.0295 | 0.0334 |
+| 6 | ece | 0.0080 | 0.0029 | 0.0066 | 0.0109 |
+| 7 | mae | 0.0806 | 0.0054 | 0.0749 | 0.0864 |
+| 7 | brier | 0.0290 | 0.0020 | 0.0273 | 0.0311 |
+| 7 | ece | 0.0092 | 0.0031 | 0.0075 | 0.0116 |
 
-| i | H1 | S1 | S2 | S3 | S4 | H2 | H3 |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.0893 | 0.0914 | 0.0890 | 0.0893 | 0.0975 | 0.0893 | 0.0890 |
-| 2 | 0.0712 | 0.0628 | 0.0616 | 0.0712 | 0.0668 | 0.0712 | 0.0616 |
-| 3 | 0.0676 | 0.0538 | 0.0498 | 0.0676 | 0.0540 | 0.0676 | 0.0498 |
-| 4 | 0.0579 | 0.0423 | 0.0397 | 0.0579 | 0.0438 | 0.0579 | 0.0397 |
-| 5 | 0.0543 | 0.0344 | 0.0327 | 0.0543 | 0.0325 | 0.0543 | 0.0327 |
-| 6 | 0.0547 | 0.0299 | 0.0305 | 0.0547 | 0.0317 | 0.0547 | 0.0305 |
-| 7 | 0.0541 | 0.0259 | 0.0277 | 0.0541 | 0.0264 | 0.0541 | 0.0277 |
+## Candidate NFR comparison
 
-## Summary (mean over cutoffs)
+NFR uses a representative cutoff-4 serialized bundle per candidate. Bundles are fitted on the canonical dataset strictly for resource measurement; these fits are excluded from predictive metrics. Artifact size is for one cutoff, not the complete seven-cutoff deployment. Measurements use in-process estimator calls (not HTTP server throughput) on the host below.
 
-| Candidate | MAE | RMSE | R² | Brier | LogLoss | ECE | AUC |
+| Candidate | p50 ms | p95 ms | p99 ms | RSS after 1,000 MB | Cold start median ms | Artifact MB | 20×50 req/s |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| H1 | 0.1312 | 0.2153 | 0.8237 | 0.0642 | 0.2088 | 0.0338 | 0.9303 |
-| S1 | 0.1312 | 0.2153 | 0.8237 | 0.0486 | 0.1631 | 0.0346 | 0.9495 |
-| S2 | 0.1464 | 0.2462 | 0.7768 | **0.0473** | **0.1542** | **0.0150** | 0.9437 |
-| S3 | 0.1921 | 0.3084 | 0.6645 | 0.0642 | 0.2088 | 0.0338 | 0.9303 |
-| S4 | 0.1356 | 0.2176 | 0.8170 | 0.0504 | 0.1673 | 0.0296 | 0.9456 |
-| H2 | 0.1327 | 0.2167 | 0.8228 | 0.0642 | 0.2088 | 0.0338 | 0.9303 |
-| H3 | 0.1345 | 0.2223 | 0.8139 | **0.0473** | **0.1542** | **0.0150** | 0.9437 |
+| H1 | 9.22 | 12.90 | 16.36 | 156.6 | 3599.6 | 1.09 | 114.9 |
+| S1 | 0.91 | 1.99 | 2.64 | 154.8 | 3376.2 | 0.35 | 925.3 |
+| S2 | 48.41 | 58.98 | 73.34 | 248.9 | 3767.4 | 21.11 | 16.8 |
+| S3 | 15.17 | 19.99 | 26.78 | 156.4 | 3358.3 | 1.48 | 60.7 |
+| S4 | 8.22 | 11.03 | 12.60 | 154.4 | 3577.0 | 0.68 | 146.3 |
+| H2 | 16.56 | 21.66 | 24.97 | 158.0 | 3461.2 | 1.83 | 57.5 |
+| H3 | 51.00 | 65.70 | 74.62 | 250.2 | 3877.4 | 21.45 | 16.5 |
 
-## Findings and limitations
+Environment: `{'python': '3.13.7', 'platform': 'Windows-11-10.0.26300-SP0', 'logical_cpu_count': 12, 'machine': 'AMD64', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'system_memory_mb': 32469.328125}`. Cold start includes a fresh Python process and imports. Full NFR protocol/results are in `data/experiments/model_selection_v2_cv/nfr_benchmark.json`.
 
-- H1/S1 tie on GPA because they share the same LightGBM regressor; probability estimators differ.
-- H2 is slightly better on GPA at cutoffs 1–3; H1 has the lowest MAE at cutoffs 6–7; S4 is lowest at cutoff 5.
-- S2/H3 have the best mean Brier/LogLoss/ECE in this one split, but H3 is an ensemble and neither has per-candidate NFR evidence.
-- Confidence is monotonic by cutoff in the baseline artifact. `P_display` uses a residual-derived penalty table; Brier/ECE improvement for adjusted probability has not been validated per cutoff/target.
-- No weighted scorecard, Pareto analysis, bootstrap confidence intervals, repeated CV, or candidate-by-candidate RAM/cold-start measurement has been completed.
+## `P_display` and confidence validation
 
-## Decision
+- Existing display penalty passed the +0.01 Brier **and** ECE tolerance for 35/56 cutoff-target combinations.
+- P_display acceptance gate: **FAIL**. The penalty remains unmodified; no candidate is promoted based on this run.
+- Detailed per-cutoff/target values: `data/experiments/model_selection_v2_cv/p_display_validation.csv`.
+- H1 monotonic confidence versus outer-fold MAE correlation: `-0.9483167157232011`. The sample is small and the correlation is descriptive, not inferential.
 
-This report demonstrates seven candidate configurations on the required cutoffs; it is not sufficient to approve a final production winner. Keep `lgbm_knn_v2` as the provisional runnable baseline only. Complete the NFR gates, probability-calibration checks, repeated validation, scorecard, and ADR review before designating a final production model.
+## Hard-gate status
+
+- Candidate NFR p95/RSS/concurrency/load checks passed: **7/7**.
+- Reproducibility rerun-diff: **PASS**.
+- Registry integration: only existing provisional H1 (`lgbm_knn_v2`) is wired into application inference; research candidates are not promoted.
+
+## Pareto and limitations
+
+- Pareto objectives: fold stability, mean GPA MAE, mean Brier, sequential p95 latency, and RSS after 1,000 requests. The frontier is marked above and fully listed in `data/experiments/model_selection_v2_cv/pareto.csv`.
+- Calibration reliability bins are in `data/experiments/model_selection_v2_cv/reliability.csv`.
+- Dataset has 1,655 unique rows from one program/discipline; results do not establish external validity.
+- Bootstrap intervals are descriptive and student-row paired; repeated CV predictions are not independent samples. No Wilcoxon/paired significance tests, broad hyperparameter search, nested hyperparameter selection, or Docker/API throughput tests are included (Plan A scope).
+- If repeatability or P_display hard gates fail, the application baseline remains provisional and the result must not be used to claim production readiness.
+
+## Artifacts
+
+- `metrics_summary.csv`: mean/std and bootstrap CI by candidate, probability variant, cutoff, metric.
+- `per_fold_metrics.csv`: individual seed/fold metrics.
+- `predictions.csv`: held-out row predictions and target probabilities.
+- `reliability.csv`, `p_display_validation.csv`, `nfr_benchmark.json`, `scorecard.csv`, `pareto.csv`, `config.json`.

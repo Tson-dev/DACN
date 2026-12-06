@@ -1,0 +1,103 @@
+{
+  "protocol": "repeated stratified 5-fold CV",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_splits": 5,
+  "cutoffs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "target_grid": [
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.4
+  ],
+  "gpa_stratification_bins": 10,
+  "calibration_holdout_fraction": 0.2,
+  "bootstrap_samples": 1000,
+  "bootstrap_unit": "source student row, preserving paired repeated-seed predictions",
+  "display_tolerance": 0.01,
+  "scorecard_weights_percent": {
+    "stability": 25,
+    "gpa_accuracy": 20,
+    "calibration": 20,
+    "confidence_penalty": 10,
+    "nfr": 10,
+    "reproducibility_deployability": 5,
+    "throughput": 5,
+    "simplicity": 5
+  },
+  "dataset_sha256": "0b494d43d1a1b001b92a05bd7bef2772c6858e6039fef4c08f34173d0f097ad2",
+  "production_model_artifact_sha256": "15ffd84d312632eadd6b5c5cf40a667c4e33de461d02798164bd450ac04a63d2",
+  "python": "3.13.7",
+  "numpy": "2.2.6",
+  "pandas": "3.0.5",
+  "scikit_learn": "1.9.0",
+  "lightgbm": "4.7.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "outer_folds_per_cutoff": 15,
+  "split_count": 105,
+  "candidate_models": [
+    "H1",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "H2",
+    "H3"
+  ],
+  "probability_variants": [
+    "native",
+    "isotonic"
+  ],
+  "fit_policy": "Within each outer training fold, reserve a stratified 20% calibration holdout. Imputer, scaler, and estimators fit only on the remaining outer-training rows; calibration and outer-test rows are never fitted.",
+  "determinism": "Fixed seeds and single-threaded estimators.",
+  "reproducibility": {
+    "status": "passed",
+    "rerun_diff_zero": true,
+    "comparison": {
+      "metrics_summary.csv": true,
+      "per_fold_metrics.csv": true,
+      "predictions.csv": true,
+      "reliability.csv": true,
+      "p_display_validation.csv": true,
+      "confidence_by_fold.csv": true
+    },
+    "canonical_output_sha256": {
+      "metrics_summary.csv": "0964025252ef8b2c8734e54b818a25fb90d0a874eb21c733e91a63600fb10e85",
+      "per_fold_metrics.csv": "1ce2e9d8ae8c2d4bb84a2e8a0da6b971233bf77f20b1a56b86e60da3937827cc",
+      "predictions.csv": "9f2599d81e681eebd5d43225988636d4810b1b752bdb7033aea522914f270387",
+      "reliability.csv": "f5840e0eb7525cff93f0e5184f51c21020ef555fdad550b957b2a135ddcea4b1",
+      "p_display_validation.csv": "55ffead6a3b12f7a14c0cd1d129aa3f92176b6b67a8ab379bc7b80a9509d1484",
+      "confidence_by_fold.csv": "05ff568175fe38bab81d497c4c6cbfb9e39a3c03c5890d5b2776e02e95c46a00"
+    },
+    "rerun_output_sha256": {
+      "metrics_summary.csv": "0964025252ef8b2c8734e54b818a25fb90d0a874eb21c733e91a63600fb10e85",
+      "per_fold_metrics.csv": "1ce2e9d8ae8c2d4bb84a2e8a0da6b971233bf77f20b1a56b86e60da3937827cc",
+      "predictions.csv": "9f2599d81e681eebd5d43225988636d4810b1b752bdb7033aea522914f270387",
+      "reliability.csv": "f5840e0eb7525cff93f0e5184f51c21020ef555fdad550b957b2a135ddcea4b1",
+      "p_display_validation.csv": "55ffead6a3b12f7a14c0cd1d129aa3f92176b6b67a8ab379bc7b80a9509d1484",
+      "confidence_by_fold.csv": "05ff568175fe38bab81d497c4c6cbfb9e39a3c03c5890d5b2776e02e95c46a00"
+    },
+    "dataset_sha256": "0b494d43d1a1b001b92a05bd7bef2772c6858e6039fef4c08f34173d0f097ad2",
+    "production_model_artifact_sha256": "15ffd84d312632eadd6b5c5cf40a667c4e33de461d02798164bd450ac04a63d2",
+    "summary_recomputed_from_identical_cv_inputs": true
+  },
+  "outer_training_fraction": 0.8,
+  "calibration_fraction_of_outer_train": 0.2,
+  "effective_estimator_training_fraction": 0.6400000000000001,
+  "python_hash_seed": "unset"
+}

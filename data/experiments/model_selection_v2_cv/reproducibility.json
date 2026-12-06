@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "rerun_diff_zero": true,
+  "comparison": {
+    "metrics_summary.csv": true,
+    "per_fold_metrics.csv": true,
+    "predictions.csv": true,
+    "reliability.csv": true,
+    "p_display_validation.csv": true,
+    "confidence_by_fold.csv": true
+  },
+  "canonical_output_sha256": {
+    "metrics_summary.csv": "0964025252ef8b2c8734e54b818a25fb90d0a874eb21c733e91a63600fb10e85",
+    "per_fold_metrics.csv": "1ce2e9d8ae8c2d4bb84a2e8a0da6b971233bf77f20b1a56b86e60da3937827cc",
+    "predictions.csv": "9f2599d81e681eebd5d43225988636d4810b1b752bdb7033aea522914f270387",
+    "reliability.csv": "f5840e0eb7525cff93f0e5184f51c21020ef555fdad550b957b2a135ddcea4b1",
+    "p_display_validation.csv": "55ffead6a3b12f7a14c0cd1d129aa3f92176b6b67a8ab379bc7b80a9509d1484",
+    "confidence_by_fold.csv": "05ff568175fe38bab81d497c4c6cbfb9e39a3c03c5890d5b2776e02e95c46a00"
+  },
+  "rerun_output_sha256": {
+    "metrics_summary.csv": "0964025252ef8b2c8734e54b818a25fb90d0a874eb21c733e91a63600fb10e85",
+    "per_fold_metrics.csv": "1ce2e9d8ae8c2d4bb84a2e8a0da6b971233bf77f20b1a56b86e60da3937827cc",
+    "predictions.csv": "9f2599d81e681eebd5d43225988636d4810b1b752bdb7033aea522914f270387",
+    "reliability.csv": "f5840e0eb7525cff93f0e5184f51c21020ef555fdad550b957b2a135ddcea4b1",
+    "p_display_validation.csv": "55ffead6a3b12f7a14c0cd1d129aa3f92176b6b67a8ab379bc7b80a9509d1484",
+    "confidence_by_fold.csv": "05ff568175fe38bab81d497c4c6cbfb9e39a3c03c5890d5b2776e02e95c46a00"
+  },
+  "dataset_sha256": "0b494d43d1a1b001b92a05bd7bef2772c6858e6039fef4c08f34173d0f097ad2",
+  "production_model_artifact_sha256": "15ffd84d312632eadd6b5c5cf40a667c4e33de461d02798164bd450ac04a63d2",
+  "summary_recomputed_from_identical_cv_inputs": true
+}
